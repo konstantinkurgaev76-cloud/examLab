@@ -136,3 +136,11 @@ body[data-theme="dark"] .cat-walker h2{background:#211c32ed;color:#fff2ff}
 .cat-walker.is-dragging .cat-drawing{animation-play-state:paused}
 .cat-walker.is-petted .cat-drawing{animation:cat-purr .48s ease-in-out 2}
 @keyframes cat-walk-bob{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-5px) rotate(2deg)}}
+
+
+/* Имена поверх котиков без плашек и рамок */
+.cats-stage{border:0;}
+.cat-card.cat-walker{border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;}
+.cat-walker h2{top:68px;background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important;color:#453456;text-shadow:0 1px 3px #fff,0 0 5px #fff;}
+body[data-theme="dark"] .cat-walker h2{background:transparent!important;color:#fff;text-shadow:0 1px 4px #171326,0 0 6px #171326;}
+@media(max-width:720px){.cat-walker h2{top:48px;}}
