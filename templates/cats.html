@@ -101,7 +101,7 @@
     const button = card.querySelector(".cat-touch");
     const cat = {card, button, x:0, y:30 + (index%2)*110, vx:(index%2?-1:1)*(22+index*4), vy:(index%2?1:-1)*12, dragging:false, lastPet:0};
     button.addEventListener("pointerdown", event => {
-      event.preventDefault(); cat.dragging=true; button.setPointerCapture(event.pointerId);
+      event.preventDefault(); cat.dragging=true; cat.card.classList.add('is-dragging'); button.setPointerCapture(event.pointerId);
       const rect=stage.getBoundingClientRect(); cat.grabX=event.clientX-rect.left-cat.x; cat.grabY=event.clientY-rect.top-cat.y;
       cat.vx=0; cat.vy=0; pet(cat);
     });
@@ -110,7 +110,7 @@
       const rect=stage.getBoundingClientRect(); cat.x=event.clientX-rect.left-cat.grabX; cat.y=event.clientY-rect.top-cat.grabY;
       clamp(cat); place(cat);
     });
-    const release=()=>{if(!cat.dragging)return;cat.dragging=false;cat.vx=(Math.random()>.5?1:-1)*30;cat.vy=(Math.random()>.5?1:-1)*18;};
+    const release=()=>{if(!cat.dragging)return;cat.dragging=false;cat.card.classList.remove('is-dragging');cat.vx=(Math.random()>.5?1:-1)*30;cat.vy=(Math.random()>.5?1:-1)*18;};
     button.addEventListener("pointerup",release); button.addEventListener("pointercancel",release);
     button.addEventListener("click",()=>pet(cat));
     return cat;
