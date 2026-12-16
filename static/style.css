@@ -195,3 +195,63 @@ body[data-theme="dark"] .cats-stage .cat-walker h2 {
 @media(max-width:720px) {
   .cats-stage .cat-walker h2 { top: 16px !important; }
 }
+
+
+/* Речевые облачка котиков */
+.cats-stage .cat-walker .cat-speech {
+  position: absolute;
+  left: 50%;
+  top: -38px;
+  transform: translateX(-50%) translateY(5px) scale(.96);
+  z-index: 30;
+  display: block;
+  width: max-content;
+  max-width: 190px;
+  padding: 7px 12px;
+  border: 1px solid #e8dff4;
+  border-radius: 16px;
+  background: #fff;
+  color: #49365c;
+  box-shadow: 0 5px 16px #21172d1c;
+  font: 700 12px/1.3 'DM Sans', sans-serif;
+  text-align: center;
+  white-space: normal;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease;
+}
+.cats-stage .cat-walker .cat-speech::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  border-right: 1px solid #e8dff4;
+  border-bottom: 1px solid #e8dff4;
+  transform: translateX(-50%) rotate(45deg);
+}
+.cats-stage .cat-walker .cat-speech.is-speaking {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+body[data-theme="dark"] .cats-stage .cat-walker .cat-speech {
+  background: #29223c;
+  color: #fff2ff;
+  border-color: #514466;
+}
+body[data-theme="dark"] .cats-stage .cat-walker .cat-speech::after {
+  background: #29223c;
+  border-color: #514466;
+}
+@media(max-width:720px) {
+  .cats-stage .cat-walker .cat-speech {
+    top: -34px;
+    max-width: 145px;
+    padding: 6px 9px;
+    font-size: 10px;
+  }
+}
