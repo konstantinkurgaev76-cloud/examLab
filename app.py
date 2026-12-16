@@ -234,7 +234,7 @@ with app.app_context():
     # Add the avatar column to existing databases without deleting user records.
     user_columns = {column["name"] for column in inspect(db.engine).get_columns("user")}
     if "avatar_data" not in user_columns:
-        db.session.execute(text("ALTER TABLE user ADD COLUMN avatar_data TEXT"))
+        db.session.execute(text('ALTER TABLE "user" ADD COLUMN avatar_data TEXT'))
         db.session.commit()
     seed()
 
