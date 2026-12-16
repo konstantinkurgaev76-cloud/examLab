@@ -1,1 +1,33 @@
-{% extends "base.html" %}{% block content %}<div class="auth card"><span class="eyebrow">НАСТРОЙКИ</span><h1>Мой профиль</h1><form method="post"><label>Имя для отображения<input name="display_name" value="{{ current_user.display_name }}"></label><label>Класс<select name="grade"><option value="9" {% if current_user.grade == '9' %}selected{% endif %}>9 класс — ОГЭ</option><option value="11" {% if current_user.grade == '11' %}selected{% endif %}>11 класс — ЕГЭ</option></select></label><label>Email<input value="{{ current_user.email }}" disabled></label><button class="btn full">Сохранить изменения</button></form><p class="muted">На сайте проведено: {{ current_user.total_seconds // 3600 }} ч {{ (current_user.total_seconds % 3600) // 60 }} мин.</p></div>{% endblock %}
+{% extends "base.html" %}
+{% block content %}
+<section class="profile-page">
+  <div class="profile-heading">
+    <span class="eyebrow">НАСТРОЙКИ АККАУНТА</span>
+    <h1>Мой профиль</h1>
+    <p>Настрой свой профиль и сделай его узнаваемым.</p>
+  </div>
+  <div class="profile-card">
+    <form method="post" enctype="multipart/form-data" class="profile-form">
+      <div class="profile-identity">
+        {% if current_user.avatar_data %}
+          <img class="profile-avatar" src="{{ current_user.avatar_data }}" alt="Аватар профиля">
+        {% else %}
+          <div class="profile-avatar profile-avatar-placeholder">{{ (current_user.display_name or current_user.username)[:1]|upper }}</div>
+        {% endif %}
+        <div class="profile-identity-copy">
+          <strong>{{ current_user.display_name or current_user.username }}</strong>
+          <span>{{ current_user.email }}</span>
+          <label class="avatar-upload">Загрузить аватар<input type="file" name="avatar" accept="image/png,image/jpeg,image/webp"></label>
+          {% if current_user.avatar_data %}<label class="remove-avatar"><input type="checkbox" name="remove_avatar" value="1"> Удалить текущую аватарку</label>{% endif %}
+          <small>JPG, PNG или WEBP · до 2 МБ</small>
+        </div>
+      </div>
+      <label>Никнейм<input name="display_name" value="{{ current_user.display_name or current_user.username }}" maxlength="30" minlength="2" required placeholder="Как тебя показывать на сайте?"></label>
+      <label>Класс<select name="grade"><option value="9" {% if current_user.grade == '9' %}selected{% endif %}>9 класс — ОГЭ</option><option value="11" {% if current_user.grade == '11' %}selected{% endif %}>11 класс — ЕГЭ</option></select></label>
+      <label>Email<input value="{{ current_user.email }}" disabled></label>
+      <button class="btn full" type="submit">Сохранить профиль</button>
+    </form>
+    <p class="profile-time">На сайте проведено: {{ current_user.total_seconds // 3600 }} ч {{ (current_user.total_seconds % 3600) // 60 }} мин.</p>
+  </div>
+</section>
+{% endblock %}
