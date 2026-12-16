@@ -255,3 +255,113 @@ body[data-theme="dark"] .cats-stage .cat-walker .cat-speech::after {
     font-size: 10px;
   }
 }
+
+
+/* Новогоднее оформление всего ЭкзамLab */
+:root {
+  --holiday-red: #bd4655;
+  --holiday-green: #28785d;
+  --holiday-gold: #d5a94d;
+}
+body {
+  background:
+    radial-gradient(ellipse at 8% 0%, #e4f4ed 0, transparent 34%),
+    radial-gradient(ellipse at 95% 8%, #f9e8e9 0, transparent 30%),
+    #f7f8f5;
+}
+.nav {
+  border-top: 4px solid var(--holiday-green);
+  border-bottom-color: #e8e1d5;
+  background: rgba(255,255,255,.96);
+  box-shadow: 0 5px 22px #254b3a0b;
+}
+.brand { color: var(--holiday-green); }
+.brand::after {
+  content: " ❄";
+  color: var(--holiday-red);
+  font-size: 15px;
+}
+.navlinks a:hover, .muted a { color: var(--holiday-red); }
+.navbtn {
+  color: #fff;
+  background: var(--holiday-red);
+  box-shadow: 0 5px 14px #bd46552b;
+}
+.btn {
+  background: linear-gradient(135deg, #28785d, #35916f);
+  box-shadow: 0 8px 18px #28785d30;
+}
+.ghost {
+  color: var(--holiday-green);
+  background: #fff;
+  border-color: #cfe3d8;
+}
+.eyebrow { color: var(--holiday-red); }
+h1 em { color: var(--holiday-green); }
+.features article, .card, .metric, .taskcard, .auth {
+  border-color: #e6e9df;
+  box-shadow: 0 9px 26px #294b3910;
+}
+.taskcard:hover { border-color: #d5a94d; }
+footer {
+  border-top-color: #dce8df;
+  background: linear-gradient(90deg, #f1f8f3, #fff9f3, #f1f8f3);
+}
+/* Ненавязчивый снег поверх страниц, не мешает нажимать элементы */
+body::before, body::after {
+  content: "";
+  position: fixed;
+  inset: -120px 0 0;
+  z-index: 40;
+  pointer-events: none;
+  background-repeat: repeat;
+}
+body::before {
+  opacity: .42;
+  background-image:
+    radial-gradient(3px 3px at 24px 38px, #fff 98%, transparent),
+    radial-gradient(2px 2px at 118px 146px, #fff 98%, transparent),
+    radial-gradient(2px 2px at 205px 78px, #dcebe7 98%, transparent);
+  background-size: 260px 220px;
+  animation: holiday-snow-fall 18s linear infinite;
+}
+body::after {
+  opacity: .25;
+  background-image:
+    radial-gradient(4px 4px at 72px 112px, #fff 98%, transparent),
+    radial-gradient(2px 2px at 174px 28px, #fff 98%, transparent);
+  background-size: 310px 270px;
+  animation: holiday-snow-fall 27s linear infinite;
+}
+@keyframes holiday-snow-fall {
+  from { transform: translateY(-80px); }
+  to { transform: translateY(220px); }
+}
+/* Сохраняем контраст и зимнее настроение в тёмной теме */
+body[data-theme="dark"] {
+  background:
+    radial-gradient(ellipse at 8% 0%, #18372f 0, transparent 34%),
+    radial-gradient(ellipse at 95% 8%, #3b2632 0, transparent 30%),
+    #0b1220;
+}
+body[data-theme="dark"] .nav {
+  border-top-color: #4a9a78;
+  background: rgba(17,24,39,.96);
+}
+body[data-theme="dark"] .brand { color: #8bd0ae; }
+body[data-theme="dark"] .brand::after { color: #f08b98; }
+body[data-theme="dark"] .navbtn {
+  background: #9e3e50;
+  color: #fff;
+}
+body[data-theme="dark"] .btn {
+  background: linear-gradient(135deg, #28785d, #35916f);
+}
+body[data-theme="dark"] .eyebrow { color: #f08b98; }
+body[data-theme="dark"] footer {
+  background: linear-gradient(90deg, #142b25, #241d2b, #142b25);
+  border-top-color: #30483d;
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after { animation: none; }
+}
