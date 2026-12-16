@@ -315,3 +315,19 @@ body[data-theme="dark"] .cats-stage::before {
     linear-gradient(180deg, transparent 0%, #54834f 40%, #386b42 100%);
 }
 .cats-stage .cat-walker { z-index: 2; }
+
+
+/* Убираем пейзаж: оставляем котиков на прозрачном фоне */
+.cats-stage {
+  background: transparent !important;
+  border: 0 !important;
+  isolation: auto;
+}
+.cats-stage::before,
+.cats-stage::after {
+  display: none !important;
+  content: none !important;
+}
+body[data-theme="dark"] .cats-stage {
+  background: transparent !important;
+}
