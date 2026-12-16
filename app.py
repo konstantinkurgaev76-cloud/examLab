@@ -1,6 +1,7 @@
 import os, time, base64
 from datetime import datetime, timedelta
 from flask import Flask, render_template, request, redirect, url_for, flash, jsonify
+from sqlalchemy import inspect, text
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager, UserMixin, login_user, logout_user, login_required, current_user
 from werkzeug.security import generate_password_hash, check_password_hash
@@ -26,6 +27,7 @@ class User(UserMixin, db.Model):
     email = db.Column(db.String(150), unique=True, nullable=False)
     password_hash = db.Column(db.String(255), nullable=False)
     display_name = db.Column(db.String(100), default="")
+    avatar_data = db.Column(db.Text, nullable=True)
     grade = db.Column(db.String(2), default="9")
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     total_seconds = db.Column(db.Integer, default=0)
@@ -105,8 +107,29 @@ def logout():
 @login_required
 def profile():
     if request.method == "POST":
-        current_user.display_name = request.form.get("display_name", "").strip()[:100]
+        nickname = request.form.get("display_name", "").strip()
+        if len(nickname) < 2:
+            flash("Никнейм должен содержать минимум 2 символа.", "error")
+            return redirect(url_for("profile"))
+        current_user.display_name = nickname[:30]
         current_user.grade = request.form.get("grade", "9")
+        avatar = request.files.get("avatar")
+        if avatar and avatar.filename:
+            image = avatar.read(2 * 1024 * 1024 + 1)
+            valid_images = {
+                "image/jpeg": image.startswith(bytes([255, 216, 255])),
+                "image/png": image.startswith(bytes([137, 80, 78, 71, 13, 10, 26, 10])),
+                "image/webp": image.startswith(b"RIFF") and image[8:12] == b"WEBP",
+            }
+            if len(image) > 2 * 1024 * 1024:
+                flash("Аватар должен быть не больше 2 МБ.", "error")
+                return redirect(url_for("profile"))
+            if not valid_images.get(avatar.mimetype, False):
+                flash("Подойдут только изображения JPG, PNG или WEBP.", "error")
+                return redirect(url_for("profile"))
+            current_user.avatar_data = "data:" + avatar.mimetype + ";base64," + base64.b64encode(image).decode("ascii")
+        if request.form.get("remove_avatar") == "1":
+            current_user.avatar_data = None
         db.session.commit()
         flash("Профиль обновлён.", "success")
         return redirect(url_for("profile"))
@@ -208,6 +231,11 @@ def seed():
 
 with app.app_context():
     db.create_all()
+    # Add the avatar column to existing databases without deleting user records.
+    user_columns = {column["name"] for column in inspect(db.engine).get_columns("user")}
+    if "avatar_data" not in user_columns:
+        db.session.execute(text("ALTER TABLE user ADD COLUMN avatar_data TEXT"))
+        db.session.commit()
     seed()
 
 if __name__ == "__main__":
