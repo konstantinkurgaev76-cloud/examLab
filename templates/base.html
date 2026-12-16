@@ -1,33 +1,6 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{% block title %}ЭкзамLab{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body data-theme="{{ current_user.theme if current_user.is_authenticated else 'light' }}">
-<nav class="nav"><div class="brand-area"><div class="garland" id="site-garland" role="button" tabindex="0" aria-label="Включить или выключить гирлянду" aria-pressed="true" title="Нажми на гирлянду, чтобы включить или выключить её"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span> </div><a class="brand" href="/">✦ ЭкзамLab</a></div><div class="navlinks">{% if current_user.is_authenticated %}<a href="/dashboard">Кабинет</a><a href="/tasks">Задания</a><a href="/profile">Профиль</a><a href="/cats">Котики</a><a href="/logout">Выйти</a>{% else %}<a href="/login">Войти</a><a class="navbtn" href="/register">Начать</a>{% endif %}</div></nav>
+<nav class="nav"><a class="brand" href="/">✦ ЭкзамLab</a><div class="navlinks">{% if current_user.is_authenticated %}<a href="/dashboard">Кабинет</a><a href="/tasks">Задания</a><a href="/profile">Профиль</a><a href="/cats">Котики</a><a href="/logout">Выйти</a>{% else %}<a href="/login">Войти</a><a class="navbtn" href="/register">Начать</a>{% endif %}</div></nav>
 <main class="wrap">{% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<div class="flash {{category}}">{{message}}</div>{% endfor %}{% endwith %}{% block content %}{% endblock %}</main>
 <footer>ЭкзамLab · Тренируйся уверенно. Материалы и задания можно расширять через базу данных.</footer>
 {% block scripts %}{% endblock %}
-<script>
-(function () {
- const body=document.body, garland=document.getElementById('site-garland');
- let garlandOn=true, holidayOn=true;
- try { garlandOn=localStorage.getItem('examLabGarland')!=='off'; holidayOn=localStorage.getItem('examLabHoliday')!=='off'; } catch(e) {}
- function update(){
-  body.classList.toggle('holiday-off',!holidayOn);
-  body.classList.toggle('garland-off',!garlandOn);
-  garland.setAttribute('aria-pressed',String(garlandOn));
-  garland.setAttribute('aria-label',garlandOn?'Выключить гирлянду':'Включить гирлянду');
- }
- function toggleGarland(){
-  garlandOn=!garlandOn;
-  try{localStorage.setItem('examLabGarland',garlandOn?'on':'off')}catch(e){}
-  update();
- }
- garland.addEventListener('click',toggleGarland);
- garland.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleGarland()}});
- const holidaySelect=document.getElementById('holiday-setting');
- if(holidaySelect){
-  holidaySelect.value=holidayOn?'on':'off';
-  holidaySelect.addEventListener('change',function(){holidayOn=this.value==='on';try{localStorage.setItem('examLabHoliday',holidayOn?'on':'off')}catch(e){}update()});
- }
- const profileForm=document.querySelector('.profile-form');
- if(profileForm) profileForm.addEventListener('submit',function(){if(holidaySelect){holidayOn=holidaySelect.value==='on';try{localStorage.setItem('examLabHoliday',holidayOn?'on':'off')}catch(e){}}});
- update();
-})();
-</script></body></html>
+</body></html>
