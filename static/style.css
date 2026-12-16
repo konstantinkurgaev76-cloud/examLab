@@ -385,3 +385,33 @@ input, select, textarea {
 .hero-art { background: linear-gradient(140deg, #a9ddb7, #c9edcf) !important; }
 .btn, .navbtn { background: #83c99a !important; }
 body::before, body::after { pointer-events: none; }
+
+/* Тёмно-еловый фон и праздничные переключатели */
+body{background:#123d2b!important;color:#b42332!important}
+body::before,body::after{z-index:5}
+.nav{position:relative;z-index:10;min-height:104px;height:auto;padding-top:24px;padding-bottom:12px;background:#174b35!important;border-top:4px solid #0b2e20!important;border-bottom:1px solid #286346!important}
+.brand-area{position:relative;display:flex;align-items:flex-end;min-width:155px;padding-top:28px}
+.brand{color:#f1d6d6!important}.brand::after{content:none!important}
+.garland{position:absolute;left:0;top:0;width:170px;height:34px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 5px 8px;border-top:2px solid #d6c79a;border-radius:50% 50% 0 0;transform:translateY(5px)}
+.garland span{width:10px;height:15px;border-radius:50%;background:var(--bulb,#ff4d6d);box-shadow:0 0 7px 3px var(--bulb-glow,#ff4d6d99),0 0 17px 5px var(--bulb-glow,#ff4d6d66);animation:garland-glow 1.25s ease-in-out infinite alternate}
+.garland span:nth-child(1),.garland span:nth-child(6){--bulb:#ff405f;--bulb-glow:#ff405f99;animation-delay:-.2s}
+.garland span:nth-child(2),.garland span:nth-child(7){--bulb:#ffd447;--bulb-glow:#ffd44799;animation-delay:-.8s}
+.garland span:nth-child(3),.garland span:nth-child(8){--bulb:#38e58b;--bulb-glow:#38e58b99;animation-delay:-.45s}
+.garland span:nth-child(4),.garland span:nth-child(9){--bulb:#4bbcff;--bulb-glow:#4bbcff99;animation-delay:-1s}
+.garland span:nth-child(5){--bulb:#d98aff;--bulb-glow:#d98aff99;animation-delay:-.6s}
+@keyframes garland-glow{from{opacity:.55;filter:brightness(.8)}to{opacity:1;filter:brightness(1.5)}}
+.holiday-control{border:1px solid #78a88a;border-radius:9px;padding:8px 10px;background:#245c40;color:#fff!important;font:600 11px 'DM Sans',sans-serif;cursor:pointer}
+.holiday-control:hover{background:#32734f}
+.navlinks{flex-wrap:wrap;justify-content:flex-end;gap:10px 16px}
+.navlinks a{color:#f4dddd!important}
+.wrap{position:relative;z-index:1}
+footer{background:#174b35!important;color:#f0dada!important}
+body .features article,body .card,body .metric,body .taskcard,body .auth,body .profile-card,body .chatlog,body .assistant-message{background-color:#1a5038!important;border-color:#397354!important}
+body input,body select,body textarea{background:#1a5038!important;border-color:#397354!important;color:#f1d6d6!important}
+body .btn,body .navbtn{background:#286c49!important;color:#fff!important}
+body.holiday-off::before,body.holiday-off::after{display:none!important}
+body.holiday-off .garland{visibility:hidden}
+body.holiday-off .nav{border-top-color:#174b35!important}
+body.garland-off .garland{visibility:hidden}
+@media(max-width:750px){.nav{align-items:flex-start;gap:10px;padding:14px 16px;flex-wrap:wrap}.brand-area{padding-top:26px}.navlinks{width:100%;justify-content:flex-start;gap:9px 12px}.holiday-control{font-size:10px;padding:7px 8px}}
+@media(prefers-reduced-motion:reduce){.garland span{animation:none}}
