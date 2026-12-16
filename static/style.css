@@ -126,3 +126,13 @@ body[data-theme="dark"] .cat-walker h2{background:#211c32ed;color:#fff2ff}
  .cat-walker .cat-touch,.cat-walker .cat-drawing{height:70px}
  .cat-walker h2{top:49px;font-size:9px;padding:2px 7px}
 }
+
+
+/* Круглые kawaii-котики и анимация прогулки */
+.cat-walker .cat-drawing{transform-origin:50% 88%;animation:cat-walk-bob .42s ease-in-out infinite alternate}
+.cat-walker:nth-child(2) .cat-drawing{animation-delay:-.13s}
+.cat-walker:nth-child(3) .cat-drawing{animation-delay:-.26s}
+.cat-walker:nth-child(4) .cat-drawing{animation-delay:-.08s}
+.cat-walker.is-dragging .cat-drawing{animation-play-state:paused}
+.cat-walker.is-petted .cat-drawing{animation:cat-purr .48s ease-in-out 2}
+@keyframes cat-walk-bob{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-5px) rotate(2deg)}}
