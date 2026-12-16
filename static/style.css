@@ -431,6 +431,10 @@ body:not(.holiday-off) .btn,body:not(.holiday-off) .navbtn{background:#477b13!im
 .garland span{flex:0 0 10px;width:10px;height:15px}
 body.garland-off .garland span{background:#929292!important;box-shadow:none!important;filter:grayscale(1);animation:none!important;opacity:1!important}
 body.garland-off .garland{visibility:visible!important}
+.garland{cursor:pointer;pointer-events:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.garland:focus-visible{outline:2px solid #fff;outline-offset:5px;border-radius:12px}
+.garland span{flex:0 0 12px;width:12px;height:17px;cursor:pointer}
+@media(max-width:750px){.brand-area .garland{padding-left:3vw;padding-right:3vw}.garland span{flex-basis:9px;width:9px;height:13px}}
 body.holiday-off{background:#f6f7fb!important;color:#b42332!important}
 body.holiday-off[data-theme="dark"]{background:#0b1220!important;color:#b42332!important}
 body.holiday-off .nav{background:#fff!important;border-top-color:#e8eaf2!important}
