@@ -137,6 +137,11 @@ def profile():
         return redirect(url_for("profile"))
     return render_template("profile.html")
 
+@app.route("/cats")
+@login_required
+def cats():
+    return render_template("cats.html")
+
 @app.route("/dashboard")
 @login_required
 def dashboard():
