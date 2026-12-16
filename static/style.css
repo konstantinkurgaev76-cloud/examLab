@@ -365,3 +365,23 @@ body[data-theme="dark"] footer {
 @media (prefers-reduced-motion: reduce) {
   body::before, body::after { animation: none; }
 }
+
+
+/* Запрошенная палитра: зелёный фон и красный текст на всём сайте */
+:root { --ink: #b42332; --muted: #9f2936; --bg: #bfe8c9; --line: #83c99a; }
+html, body, body[data-theme="dark"], body[data-theme="light"] {
+  background: #bfe8c9 !important;
+  color: #b42332 !important;
+}
+body *, body[data-theme="dark"] *, body[data-theme="light"] * {
+  color: #b42332 !important;
+}
+.nav, footer, .features article, .card, .metric, .taskcard, .auth,
+.cat-card, .profile-card, .cats-stage, .chatlog, .assistant-message,
+input, select, textarea {
+  background-color: #a9ddb7 !important;
+  border-color: #79bd8e !important;
+}
+.hero-art { background: linear-gradient(140deg, #a9ddb7, #c9edcf) !important; }
+.btn, .navbtn { background: #83c99a !important; }
+body::before, body::after { pointer-events: none; }
