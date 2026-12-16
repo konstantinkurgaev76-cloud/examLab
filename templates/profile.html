@@ -25,7 +25,6 @@
       <label>Никнейм<input name="display_name" value="{{ current_user.display_name or current_user.username }}" maxlength="30" minlength="2" required placeholder="Как тебя показывать на сайте?"></label>
       <label>Класс<select name="grade"><option value="9" {% if current_user.grade == '9' %}selected{% endif %}>9 класс — ОГЭ</option><option value="11" {% if current_user.grade == '11' %}selected{% endif %}>11 класс — ЕГЭ</option></select></label>
       <label>Тема оформления<select name="theme"><option value="dark" {% if current_user.theme == "dark" %}selected{% endif %}>Ночная тема</option><option value="light" {% if current_user.theme == "light" %}selected{% endif %}>Дневная тема</option></select></label>
-      <label>Новогоднее оформление<select id="holiday-setting" name="holiday_setting"><option value="on">Включено</option><option value="off">Выключено</option></select></label>
       <label>Email<input value="{{ current_user.email }}" disabled></label>
       <button class="btn full" type="submit">Сохранить профиль</button>
     </form>
