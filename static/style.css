@@ -144,3 +144,47 @@ body[data-theme="dark"] .cat-walker h2{background:#211c32ed;color:#fff2ff}
 .cat-walker h2{top:68px;background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important;color:#453456;text-shadow:0 1px 3px #fff,0 0 5px #fff;}
 body[data-theme="dark"] .cat-walker h2{background:transparent!important;color:#fff;text-shadow:0 1px 4px #171326,0 0 6px #171326;}
 @media(max-width:720px){.cat-walker h2{top:48px;}}
+
+
+/* Финальная коррекция: подписи поверх корпуса, полное удаление обводок */
+.cats-stage,
+.cats-stage .cat-card,
+.cats-stage .cat-touch,
+.cats-stage .cat-drawing {
+  border: none !important;
+  outline: none !important;
+}
+.cats-stage { border-radius: 0 !important; }
+.cats-stage .cat-card {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.cats-stage .cat-touch {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.cats-stage .cat-walker h2 {
+  position: absolute !important;
+  top: 43px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 20 !important;
+  margin: 0 !important;
+  padding: 2px 5px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #453456 !important;
+  font-size: 10px !important;
+  line-height: 1.1 !important;
+  text-shadow: 0 1px 3px #fff, 0 0 5px #fff !important;
+  pointer-events: none !important;
+}
+body[data-theme="dark"] .cats-stage .cat-walker h2 {
+  color: #fff !important;
+  text-shadow: 0 1px 4px #171326, 0 0 6px #171326 !important;
+}
+@media(max-width:720px) {
+  .cats-stage .cat-walker h2 { top: 30px !important; font-size: 9px !important; }
+}
