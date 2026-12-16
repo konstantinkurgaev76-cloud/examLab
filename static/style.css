@@ -188,3 +188,10 @@ body[data-theme="dark"] .cats-stage .cat-walker h2 {
 @media(max-width:720px) {
   .cats-stage .cat-walker h2 { top: 30px !important; font-size: 9px !important; }
 }
+
+
+/* Поднимаем подписи ближе к верхней части котиков */
+.cats-stage .cat-walker h2 { top: 24px !important; }
+@media(max-width:720px) {
+  .cats-stage .cat-walker h2 { top: 16px !important; }
+}
