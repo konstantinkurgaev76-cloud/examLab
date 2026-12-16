@@ -255,3 +255,63 @@ body[data-theme="dark"] .cats-stage .cat-walker .cat-speech::after {
     font-size: 10px;
   }
 }
+
+
+/* Солнечная зелёная лужайка для котиков */
+.cats-stage {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 16% 16%, #ffffffb8 0 5%, transparent 5.5%),
+    radial-gradient(ellipse at 23% 17%, #ffffffa8 0 4%, transparent 4.5%),
+    radial-gradient(ellipse at 78% 12%, #ffffffad 0 5%, transparent 5.5%),
+    radial-gradient(circle at 12% 79%, #fff6b8 0 3px, transparent 4px),
+    radial-gradient(circle at 27% 88%, #fff6b8 0 3px, transparent 4px),
+    radial-gradient(circle at 68% 82%, #fff6b8 0 3px, transparent 4px),
+    radial-gradient(circle at 88% 91%, #fff6b8 0 3px, transparent 4px),
+    linear-gradient(180deg, #a9e5ff 0%, #d9f5ff 43%, #b8e99b 68%, #78c96d 100%);
+}
+.cats-stage::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: auto 0 0;
+  height: 34%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 8% 100%, #5eaf59 0 25%, transparent 26%),
+    radial-gradient(ellipse at 35% 110%, #70c568 0 30%, transparent 31%),
+    radial-gradient(ellipse at 72% 110%, #65b95e 0 30%, transparent 31%),
+    radial-gradient(ellipse at 98% 100%, #4fa94f 0 26%, transparent 27%),
+    linear-gradient(180deg, transparent 0%, #8bd477 40%, #63b95c 100%);
+}
+.cats-stage::after {
+  content: "✿     ✿        ✿             ✿       ✿";
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  height: 34px;
+  overflow: hidden;
+  color: #fff4a8;
+  font-size: 19px;
+  letter-spacing: 25px;
+  text-shadow: 0 0 2px #e5a5bd;
+  pointer-events: none;
+}
+body[data-theme="dark"] .cats-stage {
+  background:
+    radial-gradient(circle at 12% 79%, #fff6b8 0 3px, transparent 4px),
+    radial-gradient(circle at 68% 82%, #fff6b8 0 3px, transparent 4px),
+    linear-gradient(180deg, #526c91 0%, #789ab0 43%, #65945c 68%, #386b42 100%);
+}
+body[data-theme="dark"] .cats-stage::before {
+  background:
+    radial-gradient(ellipse at 8% 100%, #376b43 0 25%, transparent 26%),
+    radial-gradient(ellipse at 35% 110%, #477e49 0 30%, transparent 31%),
+    radial-gradient(ellipse at 72% 110%, #3e7545 0 30%, transparent 31%),
+    radial-gradient(ellipse at 98% 100%, #32633d 0 26%, transparent 27%),
+    linear-gradient(180deg, transparent 0%, #54834f 40%, #386b42 100%);
+}
+.cats-stage .cat-walker { z-index: 2; }
