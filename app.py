@@ -143,37 +143,44 @@ def task_detail(task_id):
 def tutor():
     question = (request.form.get("question") or "").strip()
     image_file = request.files.get("image")
-    if not question and not image_file:
-        return jsonify(error="Напишите вопрос или прикрепите фотографию."), 400
-    api_key = os.getenv("OPENAI_API_KEY")
-    if not api_key:
-        return jsonify(answer="ИИ-репетитор пока не подключён. Для включения добавьте OPENAI_API_KEY в переменные окружения сервера."), 200
-    content = []
-    if question:
-        content.append({"type": "input_text", "text": question})
-    else:
-        content.append({"type": "input_text", "text": "Разбери это задание для ученика 9 или 11 класса РФ. Объясни решение пошагово, понятным языком, и укажи тему."})
     if image_file and image_file.filename:
-        allowed = {"image/jpeg", "image/png", "image/webp", "image/gif"}
-        if image_file.mimetype not in allowed:
-            return jsonify(error="Поддерживаются изображения JPG, PNG, WEBP и GIF."), 400
-        raw = image_file.read()
-        if len(raw) > 8 * 1024 * 1024:
-            return jsonify(error="Размер изображения не должен превышать 8 МБ."), 400
-        encoded = base64.b64encode(raw).decode("ascii")
-        content.append({"type": "input_image", "image_url": f"data:{image_file.mimetype};base64,{encoded}", "detail": "high"})
+        return jsonify(error="Пока репетитор принимает задания только текстом. Вставьте условие задания в поле сообщения."), 400
+    if not question:
+        return jsonify(error="Напишите задание или вопрос текстом."), 400
+
+    api_key = os.getenv("GROQ_API_KEY")
+    if not api_key:
+        return jsonify(answer="ИИ-репетитор пока не подключён. Добавьте GROQ_API_KEY в переменные окружения Render."), 200
+
     try:
         from openai import OpenAI
-        client = OpenAI(api_key=api_key)
-        response = client.responses.create(
-            model=os.getenv("OPENAI_MODEL", "gpt-4.1-mini"),
-            instructions="Ты доброжелательный репетитор для учеников 9 и 11 классов РФ. Объясняй по-русски, пошагово, задавай наводящие вопросы, не просто выдавай ответ. Если вопрос об экзамене, учитывай формат ОГЭ/ЕГЭ. Если пользователь прислал фото, сначала прочитай условие и уточни неразборчивые места, затем объясни решение.",
-            input=[{"role": "user", "content": content}]
+        client = OpenAI(
+            api_key=api_key,
+            base_url="https://api.groq.com/openai/v1"
         )
-        return jsonify(answer=response.output_text)
+        response = client.chat.completions.create(
+            model=os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"),
+            messages=[
+                {
+                    "role": "system",
+                    "content": (
+                        "Ты доброжелательный репетитор для учеников 9 и 11 классов РФ. "
+                        "Объясняй по-русски, простым и понятным языком, пошагово. "
+                        "Помогай разобраться в теме, задавай наводящие вопросы и не просто выдавай ответ. "
+                        "Если вопрос об экзамене, учитывай формат ОГЭ и ЕГЭ. "
+                        "Проверяй вычисления и поясняй формулы."
+                    )
+                },
+                {"role": "user", "content": question}
+            ],
+            temperature=0.4,
+            max_tokens=1200
+        )
+        answer = response.choices[0].message.content or "Не получилось подготовить ответ. Попробуйте переформулировать вопрос."
+        return jsonify(answer=answer)
     except Exception:
-        app.logger.exception("Tutor API error")
-        return jsonify(answer="Не удалось связаться с ИИ-репетитором. Проверьте API-ключ и настройки сервера."), 200
+        app.logger.exception("Groq tutor API error")
+        return jsonify(answer="Не удалось связаться с бесплатным ИИ-сервисом. Проверьте GROQ_API_KEY и лимиты Groq."), 200
 
 @app.errorhandler(413)
 def too_large(_error):
