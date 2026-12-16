@@ -488,3 +488,16 @@ body.holiday-off::before,body.holiday-off::after{display:none!important}
 @media(prefers-reduced-motion:reduce){
   body:not(.holiday-off)::before,body:not(.holiday-off)::after{animation:none}
 }
+
+/* В обычном режиме вместо праздничного красного используем белый текст */
+body.holiday-off,
+body.holiday-off[data-theme="light"],
+body.holiday-off[data-theme="dark"]{
+  color:#fff!important;
+}
+body.holiday-off *,
+body.holiday-off[data-theme="light"] *,
+body.holiday-off[data-theme="dark"] *{
+  color:#fff!important;
+}
+
