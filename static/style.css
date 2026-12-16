@@ -444,3 +444,43 @@ body.holiday-off[data-theme="dark"] input,body.holiday-off[data-theme="dark"] se
 body.holiday-off .garland{opacity:1}
 body.holiday-off::before,body.holiday-off::after{display:none!important}
 @media(max-width:750px){.nav{padding-top:58px!important}.brand-area .garland{top:-49px}.navlinks{width:100%}}
+
+
+/* Более заметный снег на всём фоне в новогоднем режиме */
+body:not(.holiday-off)::before,
+body:not(.holiday-off)::after{
+  content:"";
+  position:fixed;
+  inset:-30vh 0 0;
+  display:block;
+  pointer-events:none;
+  z-index:6;
+  background-repeat:repeat;
+}
+body:not(.holiday-off)::before{
+  opacity:.78;
+  background-image:
+    radial-gradient(3px 3px at 18px 26px,#fff 98%,transparent),
+    radial-gradient(2px 2px at 92px 118px,#fff 98%,transparent),
+    radial-gradient(4px 4px at 176px 64px,#fff 98%,transparent),
+    radial-gradient(2px 2px at 238px 174px,#eaf5ff 98%,transparent);
+  background-size:280px 220px;
+  animation:exam-snow-fall 13s linear infinite;
+}
+body:not(.holiday-off)::after{
+  opacity:.52;
+  background-image:
+    radial-gradient(2px 2px at 42px 82px,#fff 98%,transparent),
+    radial-gradient(3px 3px at 148px 24px,#f5fbff 98%,transparent),
+    radial-gradient(2px 2px at 214px 138px,#fff 98%,transparent);
+  background-size:340px 260px;
+  animation:exam-snow-fall 20s linear infinite;
+}
+@keyframes exam-snow-fall{
+  from{transform:translateY(-8vh)}
+  to{transform:translateY(38vh)}
+}
+body.holiday-off::before,body.holiday-off::after{display:none!important}
+@media(prefers-reduced-motion:reduce){
+  body:not(.holiday-off)::before,body:not(.holiday-off)::after{animation:none}
+}
