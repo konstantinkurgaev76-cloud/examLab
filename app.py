@@ -28,6 +28,7 @@ class User(UserMixin, db.Model):
     password_hash = db.Column(db.String(255), nullable=False)
     display_name = db.Column(db.String(100), default="")
     avatar_data = db.Column(db.Text, nullable=True)
+    theme = db.Column(db.String(10), nullable=False, default="dark")
     grade = db.Column(db.String(2), default="9")
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     total_seconds = db.Column(db.Integer, default=0)
@@ -113,6 +114,7 @@ def profile():
             return redirect(url_for("profile"))
         current_user.display_name = nickname[:30]
         current_user.grade = request.form.get("grade", "9")
+        current_user.theme = "dark" if request.form.get("theme") == "dark" else "light"
         avatar = request.files.get("avatar")
         if avatar and avatar.filename:
             image = avatar.read(2 * 1024 * 1024 + 1)
@@ -235,6 +237,9 @@ with app.app_context():
     user_columns = {column["name"] for column in inspect(db.engine).get_columns("user")}
     if "avatar_data" not in user_columns:
         db.session.execute(text('ALTER TABLE "user" ADD COLUMN avatar_data TEXT'))
+        db.session.commit()
+    if "theme" not in user_columns:
+        db.session.execute(text('ALTER TABLE "user" ADD COLUMN theme VARCHAR(10) NOT NULL DEFAULT \'dark\''))
         db.session.commit()
     seed()
 
