@@ -50,3 +50,24 @@
 .profile-time{margin:18px 0 0}
 .auth-unified-font,.auth-unified-font input,.auth-unified-font button,.auth-unified-font label{font-family:'DM Sans',sans-serif}
 @media(max-width:520px){.profile-identity{align-items:flex-start;gap:14px}.profile-avatar{width:82px;height:82px}.profile-card{border-radius:18px}}
+
+
+/* Глобальные темы оформления */
+body[data-theme="dark"]{--ink:#e8edf8;--muted:#a3afc2;--bg:#0b1220;--line:#293449;background:var(--bg);color:var(--ink)}
+body[data-theme="dark"] .nav,body[data-theme="dark"] footer{background:#111827;border-color:#293449;color:#94a3b8}
+body[data-theme="dark"] .navlinks a{color:#dbe4f3}
+body[data-theme="dark"] .navlinks a:hover{color:#a99fff}
+body[data-theme="dark"] .navbtn{background:#29234f;color:#c4bfff}
+body[data-theme="dark"] .features article,body[data-theme="dark"] .card,body[data-theme="dark"] .metric,body[data-theme="dark"] .taskcard,body[data-theme="dark"] .auth{background:#111827;border-color:#293449;color:#e8edf8}
+body[data-theme="dark"] input,body[data-theme="dark"] select,body[data-theme="dark"] textarea{background:#111827;color:#e8edf8;border-color:#3a465b}
+body[data-theme="dark"] .ghost{background:#1b2540;border-color:#3a465b;color:#c4bfff}
+body[data-theme="dark"] .chatlog,body[data-theme="dark"] .assistant-message{background:#151e30;border-color:#344158;color:#e8edf8}
+body[data-theme="dark"] .user-message{background:#30295b;color:#eeeaff}
+body[data-theme="dark"] .formatted-answer code,body[data-theme="dark"] .formatted-answer pre{background:#202b40;color:#e8edf8}
+body[data-theme="dark"] .profile-card{background:#111827;color:#e8edf8}
+body[data-theme="light"] .profile-card{background:#fff;color:#17243a;border-color:#e8eaf2}
+body[data-theme="light"] .profile-form label{color:#46536a}
+body[data-theme="light"] .profile-form input,body[data-theme="light"] .profile-form select{background:#fbfcff;color:#17243a;border-color:#e8eaf2}
+body[data-theme="light"] .profile-identity{border-color:#e8eaf2}
+body[data-theme="light"] .profile-identity-copy strong{color:#17243a}
+body[data-theme="light"] .profile-identity-copy span,body[data-theme="light"] .profile-identity-copy small,body[data-theme="light"] .profile-time{color:#718096}
