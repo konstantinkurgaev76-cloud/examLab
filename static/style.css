@@ -110,3 +110,19 @@ body[data-theme="dark"] .cat-walker h2{background:#302747;color:#f2eaff}
 .cat-walker.is-petted .cat-drawing{animation:cat-purr .48s ease-in-out 2}
 .cat-tip{margin-bottom:0}
 @media(max-width:720px){.cats-stage{height:calc(100vh - 390px);min-height:430px}.cat-card.cat-walker{width:128px;padding:5px}.cat-walker .cat-touch{height:118px}.cat-walker .cat-drawing{height:115px}.cat-walker h2{font-size:11px}}
+
+
+/* Обновлённые миниатюрные котики: имя находится прямо на питомце */
+.cat-card.cat-walker{width:120px;padding:4px;position:absolute;background:transparent;border:0;box-shadow:none;text-align:center;z-index:2;will-change:left,top}
+.cat-walker .cat-touch{display:grid;place-items:center;width:100%;height:100px;min-height:0;padding:0;border:0;border-radius:0;background:transparent;overflow:visible;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.cat-walker .cat-touch:active{cursor:grabbing}
+.cat-walker .cat-drawing{display:block;width:100%;height:100px;overflow:visible;filter:drop-shadow(0 7px 4px #21172d35);pointer-events:none;transition:transform .2s ease}
+.cat-walker h2{position:absolute;left:50%;top:70px;transform:translateX(-50%);z-index:3;margin:0;padding:3px 9px;width:max-content;max-width:95%;border-radius:14px;background:#ffffffdf;color:#453456;font-size:10px;font-weight:800;box-shadow:0 2px 8px #21172d20;pointer-events:none}
+body[data-theme="dark"] .cat-walker h2{background:#211c32ed;color:#fff2ff}
+.cat-walker p{display:none}
+.cat-walker.is-petted .cat-drawing{animation:cat-purr .48s ease-in-out 2}
+@media(max-width:720px){
+ .cat-card.cat-walker{width:84px;padding:2px}
+ .cat-walker .cat-touch,.cat-walker .cat-drawing{height:70px}
+ .cat-walker h2{top:49px;font-size:9px;padding:2px 7px}
+}
