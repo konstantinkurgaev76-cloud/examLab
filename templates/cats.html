@@ -9,6 +9,7 @@
   </header>
   <div class="cats-stage" id="cats-stage">
     <article class="cat-card cat-walker">
+      <div class="cat-speech" aria-live="polite"></div>
       <button class="cat-touch" type="button" aria-label="Погладить Плюшу">
         <svg class="cat-drawing" viewBox="0 0 160 150" role="img" aria-label="Милый круглый котик">
     <ellipse cx="80" cy="124" rx="38" ry="19" fill="#d17b3d" opacity=".28"/>
@@ -28,6 +29,7 @@
       </button><h2>Плюша</h2>
     </article>
     <article class="cat-card cat-walker">
+      <div class="cat-speech" aria-live="polite"></div>
       <button class="cat-touch" type="button" aria-label="Погладить Снежка">
         <svg class="cat-drawing" viewBox="0 0 160 150" role="img" aria-label="Милый круглый котик">
     <ellipse cx="80" cy="124" rx="38" ry="19" fill="#d8d4e4" opacity=".28"/>
@@ -47,6 +49,7 @@
       </button><h2>Снежок</h2>
     </article>
     <article class="cat-card cat-walker">
+      <div class="cat-speech" aria-live="polite"></div>
       <button class="cat-touch" type="button" aria-label="Погладить Пикселя">
         <svg class="cat-drawing" viewBox="0 0 160 150" role="img" aria-label="Милый круглый котик">
     <ellipse cx="80" cy="124" rx="38" ry="19" fill="#777d9b" opacity=".28"/>
@@ -66,6 +69,7 @@
       </button><h2>Пиксель</h2>
     </article>
     <article class="cat-card cat-walker">
+      <div class="cat-speech" aria-live="polite"></div>
       <button class="cat-touch" type="button" aria-label="Погладить Уголька">
         <svg class="cat-drawing" viewBox="0 0 160 150" role="img" aria-label="Милый круглый котик">
     <ellipse cx="80" cy="124" rx="38" ry="19" fill="#171725" opacity=".28"/>
@@ -85,7 +89,6 @@
       </button><h2>Уголёк</h2>
     </article>
   </div>
-  <div class="cat-status" id="cat-status" aria-live="polite">Выбери котика и погладь его 🥰</div>
   <p class="cat-tip">Перетаскивай котиков мышкой или пальцем. Отпусти — и они снова отправятся гулять!</p>
 </section>
 {% endblock %}
@@ -93,13 +96,14 @@
 <script>
 (() => {
   const stage = document.getElementById("cats-stage");
-  const status = document.getElementById("cat-status");
-  if (!stage || !status) return;
-  const messages = ["Мррр… как приятно! 💗","Котик довольно жмурится ✨","Мяу! Погладь ещё немножко 🐾","Пушистик довольно мурлычет 💕","Кажется, у котика отличное настроение!"];
+  if (!stage) return;
+  const phrases = ["мяу", "мур", "(звуки мурчания*)"];
+  const rarePhrase = "я люблю дженни китти мур";
   const cards = [...stage.querySelectorAll(".cat-walker")];
   const cats = cards.map((card, index) => {
     const button = card.querySelector(".cat-touch");
-    const cat = {card, button, x:0, y:30 + (index%2)*110, vx:(index%2?-1:1)*(22+index*4), vy:(index%2?1:-1)*12, dragging:false, lastPet:0};
+    const speech = card.querySelector(".cat-speech");
+    const cat = {card, button, speech, x:0, y:48 + (index%2)*110, vx:(index%2?-1:1)*(22+index*4), vy:(index%2?1:-1)*12, dragging:false, lastPet:0};
     button.addEventListener("pointerdown", event => {
       event.preventDefault(); cat.dragging=true; cat.card.classList.add('is-dragging'); button.setPointerCapture(event.pointerId);
       const rect=stage.getBoundingClientRect(); cat.grabX=event.clientX-rect.left-cat.x; cat.grabY=event.clientY-rect.top-cat.y;
@@ -113,17 +117,31 @@
     const release=()=>{if(!cat.dragging)return;cat.dragging=false;cat.card.classList.remove('is-dragging');cat.vx=(Math.random()>.5?1:-1)*30;cat.vy=(Math.random()>.5?1:-1)*18;};
     button.addEventListener("pointerup",release); button.addEventListener("pointercancel",release);
     button.addEventListener("click",()=>pet(cat));
+    const speakRandomly = () => {
+      const phrase = Math.random() < 0.01 ? rarePhrase : phrases[Math.floor(Math.random()*phrases.length)];
+      speak(cat, phrase);
+      setTimeout(speakRandomly, 5000 + Math.random()*7000);
+    };
+    setTimeout(speakRandomly, 1500 + Math.random()*5000);
     return cat;
   });
+  function speak(cat, phrase){
+    cat.speech.textContent = phrase;
+    cat.speech.classList.remove("is-speaking");
+    void cat.speech.offsetWidth;
+    cat.speech.classList.add("is-speaking");
+    clearTimeout(cat.speechTimer);
+    cat.speechTimer = setTimeout(()=>cat.speech.classList.remove("is-speaking"), 2800);
+  }
   function pet(cat){
     const now=Date.now(); if(now-cat.lastPet<400)return; cat.lastPet=now;
     cat.card.classList.remove("is-petted"); void cat.card.offsetWidth; cat.card.classList.add("is-petted");
-    status.textContent=cat.card.querySelector("h2").textContent+": "+messages[Math.floor(Math.random()*messages.length)];
+    speak(cat, phrases[Math.floor(Math.random()*phrases.length)]);
     setTimeout(()=>cat.card.classList.remove("is-petted"),1000);
   }
   function clamp(cat){
     cat.x=Math.max(0,Math.min(Math.max(0,stage.clientWidth-cat.card.offsetWidth),cat.x));
-    cat.y=Math.max(0,Math.min(Math.max(0,stage.clientHeight-cat.card.offsetHeight),cat.y));
+    cat.y=Math.max(42,Math.min(Math.max(42,stage.clientHeight-cat.card.offsetHeight),cat.y));
   }
   function place(cat){cat.card.style.left=cat.x+"px";cat.card.style.top=cat.y+"px";}
   function arrange(){
