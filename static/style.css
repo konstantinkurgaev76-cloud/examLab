@@ -71,3 +71,27 @@ body[data-theme="light"] .profile-form input,body[data-theme="light"] .profile-f
 body[data-theme="light"] .profile-identity{border-color:#e8eaf2}
 body[data-theme="light"] .profile-identity-copy strong{color:#17243a}
 body[data-theme="light"] .profile-identity-copy span,body[data-theme="light"] .profile-identity-copy small,body[data-theme="light"] .profile-time{color:#718096}
+
+
+/* Интерактивная комната с котиками */
+.cats-page{max-width:1000px;margin:0 auto}
+.cats-heading{text-align:center;margin-bottom:28px}
+.cats-heading h1{font-size:clamp(34px,5vw,48px);margin:10px 0}
+.cats-heading p{color:var(--muted);line-height:1.6}
+.cats-stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cat-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;text-align:center;box-shadow:0 12px 30px #25365a0c}
+body[data-theme="dark"] .cat-card{background:#111827;border-color:#293449}
+.cat-touch{display:grid;place-items:center;width:100%;border:0;background:linear-gradient(145deg,#fff1f5,#f1edff);border-radius:18px;min-height:230px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;overflow:hidden}
+body[data-theme="dark"] .cat-touch{background:linear-gradient(145deg,#30223c,#202744)}
+.cat-touch:active{cursor:grabbing}
+.cat-drawing{width:min(100%,210px);height:190px;overflow:visible;transition:transform .2s ease;pointer-events:none}
+.cat-card h2{font-size:18px;margin:14px 0 4px}
+.cat-card p{color:var(--muted);font-size:13px;margin:0}
+.cat-card.is-petted .cat-drawing{animation:cat-purr .48s ease-in-out 2}
+.cat-card.is-petted .cat-touch{background:linear-gradient(145deg,#ffe4ec,#e9e3ff)}
+body[data-theme="dark"] .cat-card.is-petted .cat-touch{background:linear-gradient(145deg,#56334c,#39345f)}
+@keyframes cat-purr{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-5px) rotate(-3deg)}50%{transform:translateY(1px) rotate(3deg)}75%{transform:translateY(-3px) rotate(-2deg)}}
+.cat-status{text-align:center;margin:22px auto 0;padding:14px 18px;max-width:540px;border-radius:14px;background:#eeeaff;color:#5546c7;font-weight:700;font-size:14px;min-height:48px}
+body[data-theme="dark"] .cat-status{background:#29234f;color:#d4ceff}
+.cat-tip{text-align:center;color:var(--muted);font-size:12px;margin-top:12px}
+@media(max-width:720px){.cats-stage{grid-template-columns:1fr;max-width:420px;margin:auto}.cat-touch{min-height:210px}.cat-drawing{height:175px}}
