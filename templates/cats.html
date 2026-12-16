@@ -5,7 +5,7 @@
   <header class="cats-heading">
     <span class="eyebrow">МАЛЕНЬКИЙ ОТДЫХ МЕЖДУ ЗАДАНИЯМИ</span>
     <h1>Комната котиков (как и просили)</h1>
-    <p>Четыре пушистых друга гуляют по солнечной лужайке. Их можно гладить и перетаскивать мышкой или пальцем.</p>
+    <p>Четыре пушистых друга гуляют по комнате. Их можно гладить и перетаскивать мышкой или пальцем.</p>
   </header>
   <div class="cats-stage" id="cats-stage">
     <article class="cat-card cat-walker">
@@ -103,7 +103,7 @@
   const cats = cards.map((card, index) => {
     const button = card.querySelector(".cat-touch");
     const speech = card.querySelector(".cat-speech");
-    const cat = {card, button, speech, x:0, y:48 + (index%2)*110, vx:(index%2?-1:1)*(22+index*4), vy:(index%2?1:-1)*12, dragging:false, lastPet:0};
+    const cat = {card, button, speech, x:0, y:48 + (index%2)*110, vx:(index%2?-1:1)*(22+index*4), vy:(index%2?1:-1)*12, dragging:false, lastPet:0, lastMoveSpeech:0};
     button.addEventListener("pointerdown", event => {
       event.preventDefault(); cat.dragging=true; cat.card.classList.add('is-dragging'); button.setPointerCapture(event.pointerId);
       const rect=stage.getBoundingClientRect(); cat.grabX=event.clientX-rect.left-cat.x; cat.grabY=event.clientY-rect.top-cat.y;
@@ -113,18 +113,20 @@
       if(!cat.dragging)return;
       const rect=stage.getBoundingClientRect(); cat.x=event.clientX-rect.left-cat.grabX; cat.y=event.clientY-rect.top-cat.grabY;
       clamp(cat); place(cat);
+      const now = Date.now();
+      if (now - cat.lastMoveSpeech > 900) {
+        cat.lastMoveSpeech = now;
+        speak(cat, randomPhrase());
+      }
     });
     const release=()=>{if(!cat.dragging)return;cat.dragging=false;cat.card.classList.remove('is-dragging');cat.vx=(Math.random()>.5?1:-1)*30;cat.vy=(Math.random()>.5?1:-1)*18;};
     button.addEventListener("pointerup",release); button.addEventListener("pointercancel",release);
     button.addEventListener("click",()=>pet(cat));
-    const speakRandomly = () => {
-      const phrase = Math.random() < 0.10 ? rarePhrase : phrases[Math.floor(Math.random()*phrases.length)];
-      speak(cat, phrase);
-      setTimeout(speakRandomly, 5000 + Math.random()*7000);
-    };
-    setTimeout(speakRandomly, 1500 + Math.random()*5000);
     return cat;
   });
+  function randomPhrase(){
+    return Math.random() < 0.01 ? rarePhrase : phrases[Math.floor(Math.random()*phrases.length)];
+  }
   function speak(cat, phrase){
     cat.speech.textContent = phrase;
     cat.speech.classList.remove("is-speaking");
@@ -136,9 +138,17 @@
   function pet(cat){
     const now=Date.now(); if(now-cat.lastPet<400)return; cat.lastPet=now;
     cat.card.classList.remove("is-petted"); void cat.card.offsetWidth; cat.card.classList.add("is-petted");
-    speak(cat, phrases[Math.floor(Math.random()*phrases.length)]);
+    speak(cat, randomPhrase());
     setTimeout(()=>cat.card.classList.remove("is-petted"),1000);
   }
+  // В обычном режиме котики говорят строго по очереди: один раз в 10 секунд.
+  let nextSpeaker = 0;
+  setInterval(() => {
+    if (!cats.length) return;
+    speak(cats[nextSpeaker], randomPhrase());
+    nextSpeaker = (nextSpeaker + 1) % cats.length;
+  }, 10000);
+
   function clamp(cat){
     cat.x=Math.max(0,Math.min(Math.max(0,stage.clientWidth-cat.card.offsetWidth),cat.x));
     cat.y=Math.max(42,Math.min(Math.max(42,stage.clientHeight-cat.card.offsetHeight),cat.y));
