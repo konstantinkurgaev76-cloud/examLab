@@ -95,3 +95,18 @@ body[data-theme="dark"] .cat-card.is-petted .cat-touch{background:linear-gradien
 body[data-theme="dark"] .cat-status{background:#29234f;color:#d4ceff}
 .cat-tip{text-align:center;color:var(--muted);font-size:12px;margin-top:12px}
 @media(max-width:720px){.cats-stage{grid-template-columns:1fr;max-width:420px;margin:auto}.cat-touch{min-height:210px}.cat-drawing{height:175px}}
+
+
+/* Свободно гуляющие и перетаскиваемые котики */
+.cats-stage{display:block;position:relative;width:100%;height:calc(100vh - 390px);min-height:390px;max-height:680px;overflow:hidden;border-radius:26px;background:radial-gradient(ellipse at 50% 100%,#e9dafa 0%,#f7f0ff 58%,#f4f3ff 100%);border:1px solid #e8def8}
+body[data-theme="dark"] .cats-stage{background:radial-gradient(ellipse at 50% 100%,#34264f 0%,#201a37 65%,#17182e 100%);border-color:#39304f}
+.cat-card.cat-walker{position:absolute;left:0;top:0;width:180px;padding:10px;background:transparent;border:0;box-shadow:none;z-index:2;will-change:left,top}
+.cat-walker .cat-touch{min-height:0;height:150px;background:transparent;overflow:visible;cursor:grab;touch-action:none;padding:0}
+.cat-walker .cat-touch:active{cursor:grabbing}
+.cat-walker .cat-drawing{width:100%;height:145px;filter:drop-shadow(0 9px 5px #34234b25);pointer-events:none}
+.cat-walker h2{margin:0 auto;padding:5px 12px;width:max-content;max-width:100%;border-radius:20px;background:#ffffffd9;color:#57416d;font-size:13px}
+body[data-theme="dark"] .cat-walker h2{background:#302747;color:#f2eaff}
+.cat-walker p{display:none}
+.cat-walker.is-petted .cat-drawing{animation:cat-purr .48s ease-in-out 2}
+.cat-tip{margin-bottom:0}
+@media(max-width:720px){.cats-stage{height:calc(100vh - 390px);min-height:430px}.cat-card.cat-walker{width:128px;padding:5px}.cat-walker .cat-touch{height:118px}.cat-walker .cat-drawing{height:115px}.cat-walker h2{font-size:11px}}
