@@ -1,5 +1,5 @@
 import os, time, base64
-from datetime import datetime
+from datetime import datetime, timedelta
 from flask import Flask, render_template, request, redirect, url_for, flash, jsonify
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager, UserMixin, login_user, logout_user, login_required, current_user
@@ -7,6 +7,12 @@ from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", "change-this-secret-before-deploy")
+app.config["REMEMBER_COOKIE_DURATION"] = timedelta(days=30)
+app.config["REMEMBER_COOKIE_HTTPONLY"] = True
+app.config["REMEMBER_COOKIE_SAMESITE"] = "Lax"
+app.config["SESSION_COOKIE_HTTPONLY"] = True
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+app.config["SESSION_COOKIE_SECURE"] = True
 app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024
 app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL", "sqlite:///exam_prep.db").replace("postgres://", "postgresql://")
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
@@ -76,7 +82,7 @@ def register():
             flash("Такой логин или email уже зарегистрирован.", "error")
         else:
             user = User(username=username, email=email, password_hash=generate_password_hash(request.form["password"]), display_name=username)
-            db.session.add(user); db.session.commit(); login_user(user)
+            db.session.add(user); db.session.commit(); login_user(user, remember=True)
             return redirect(url_for("dashboard"))
     return render_template("auth.html", mode="register")
 
@@ -85,7 +91,7 @@ def login():
     if request.method == "POST":
         user = User.query.filter_by(email=request.form["email"].strip().lower()).first()
         if user and check_password_hash(user.password_hash, request.form["password"]):
-            login_user(user); return redirect(url_for("dashboard"))
+            login_user(user, remember=True); return redirect(url_for("dashboard"))
         flash("Неверный email или пароль.", "error")
     return render_template("auth.html", mode="login")
 
