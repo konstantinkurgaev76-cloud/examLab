@@ -25,3 +25,28 @@
 #ask-button:disabled{opacity:.65;cursor:wait;transform:none}
 .chat-hint{font-size:11px!important;color:var(--muted);margin:9px 2px 0;line-height:1.5}
 @media(max-width:750px){.chatlog{max-height:520px}.user-message{max-width:100%}}
+
+
+/* Профиль: ночная тема и персонализация */
+.profile-page{max-width:760px;margin:0 auto}
+.profile-heading{margin-bottom:24px}
+.profile-heading h1{font-size:clamp(32px,5vw,44px);margin:10px 0}
+.profile-heading p{color:var(--muted);margin:0}
+.profile-card{background:#111827;color:#e8edf8;border:1px solid #293449;border-radius:24px;padding:clamp(20px,4vw,36px);box-shadow:0 22px 60px #10182720}
+.profile-form{display:grid;gap:20px}
+.profile-form label{color:#cbd5e1}
+.profile-form input,.profile-form select{background:#0b1220;color:#f1f5f9;border-color:#334155;font-family:'DM Sans',sans-serif}
+.profile-form input:focus,.profile-form select:focus{outline-color:#887cff;border-color:#887cff}
+.profile-identity{display:flex;align-items:center;gap:20px;padding-bottom:22px;border-bottom:1px solid #293449}
+.profile-avatar{width:104px;height:104px;border-radius:50%;object-fit:cover;border:3px solid #7567ed;flex:0 0 auto}
+.profile-avatar-placeholder{display:grid;place-items:center;background:linear-gradient(135deg,#6d5ce7,#22a68a);color:white;font:800 38px Manrope}
+.profile-identity-copy{display:grid;gap:6px;min-width:0}
+.profile-identity-copy strong{font:700 19px Manrope;color:#fff}
+.profile-identity-copy span,.profile-identity-copy small,.profile-time{color:#94a3b8;font-size:12px}
+.avatar-upload{display:inline-flex!important;width:max-content;max-width:100%;padding:9px 13px;border:1px solid #5146a8;border-radius:10px;color:#c4bfff!important;background:#211d43;cursor:pointer}
+.avatar-upload input{display:none}
+.profile-form .remove-avatar{display:flex;align-items:center;gap:8px;font-weight:500}
+.profile-form .remove-avatar input{width:auto}
+.profile-time{margin:18px 0 0}
+.auth-unified-font,.auth-unified-font input,.auth-unified-font button,.auth-unified-font label{font-family:'DM Sans',sans-serif}
+@media(max-width:520px){.profile-identity{align-items:flex-start;gap:14px}.profile-avatar{width:82px;height:82px}.profile-card{border-radius:18px}}
