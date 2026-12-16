@@ -5,7 +5,7 @@
   <header class="cats-heading">
     <span class="eyebrow">МАЛЕНЬКИЙ ОТДЫХ МЕЖДУ ЗАДАНИЯМИ</span>
     <h1>Комната котиков (как и просили)</h1>
-    <p>Четыре пушистых друга гуляют по комнате. Их можно гладить и перетаскивать мышкой или пальцем.</p>
+    <p>Четыре пушистых друга гуляют по солнечной лужайке. Их можно гладить и перетаскивать мышкой или пальцем.</p>
   </header>
   <div class="cats-stage" id="cats-stage">
     <article class="cat-card cat-walker">
@@ -118,7 +118,7 @@
     button.addEventListener("pointerup",release); button.addEventListener("pointercancel",release);
     button.addEventListener("click",()=>pet(cat));
     const speakRandomly = () => {
-      const phrase = Math.random() < 0.01 ? rarePhrase : phrases[Math.floor(Math.random()*phrases.length)];
+      const phrase = Math.random() < 0.10 ? rarePhrase : phrases[Math.floor(Math.random()*phrases.length)];
       speak(cat, phrase);
       setTimeout(speakRandomly, 5000 + Math.random()*7000);
     };
