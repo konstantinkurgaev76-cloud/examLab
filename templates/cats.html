@@ -7,8 +7,8 @@
     <h1>Комната котиков 🐾</h1>
     <p>Поздоровайся с пушистиками! Их можно гладить мышкой или пальцем — они очень любят внимание.</p>
   </header>
-  <div class="cats-stage">
-    <article class="cat-card">
+  <div class="cats-stage" id="cats-stage">
+    <article class="cat-card cat-walker">
       <button class="cat-touch" type="button" aria-label="Погладить котика Плюшу">
         <svg class="cat-drawing" viewBox="0 0 220 190" role="img" aria-label="Рыжий котик">
           <ellipse cx="110" cy="166" rx="66" ry="10" fill="#d9c9dc"/>
@@ -64,33 +64,75 @@
 {% block scripts %}
 <script>
 (() => {
-  const messages = ["Мррр… как приятно! 💗","Котик довольно жмурится ✨","Мяу! Погладь ещё немножко 🐾","Пушистик довольно мурлычет 💕","Кажется, у котика отличное настроение!"];
+  const stage = document.getElementById("cats-stage");
   const status = document.getElementById("cat-status");
-  document.querySelectorAll(".cat-touch").forEach((button) => {
-    let lastPet = 0;
-    let pointerDown = false;
-    const pet = () => {
-      const now = Date.now();
-      if (now - lastPet < 450) return;
-      lastPet = now;
-      const card = button.closest(".cat-card");
-      card.classList.remove("is-petted");
-      void card.offsetWidth;
-      card.classList.add("is-petted");
-      const name = card.querySelector("h2").textContent;
-      status.textContent = name + ": " + messages[Math.floor(Math.random() * messages.length)];
-      window.setTimeout(() => card.classList.remove("is-petted"), 1100);
-    };
-    button.addEventListener("pointerdown", () => { pointerDown = true; pet(); });
-    button.addEventListener("pointermove", (event) => {
-      if (pointerDown && event.buttons !== 0) pet();
-      if (pointerDown && event.pointerType === "touch") pet();
+  if (!stage || !status) return;
+  const messages = ["Мррр… как приятно! 💗","Котик довольно жмурится ✨","Мяу! Погладь ещё немножко 🐾","Пушистик довольно мурлычет 💕","Кажется, у котика отличное настроение!"];
+  const cats = [...stage.querySelectorAll(".cat-walker")].map((card, index) => {
+    const button = card.querySelector(".cat-touch");
+    const cat = {card, button, x: 25 + index * 240, y: 25 + (index % 2) * 100, vx: (index % 2 ? -1 : 1) * (22 + index * 5), vy: (index % 2 ? 1 : -1) * 12, dragging:false, lastPet:0};
+    button.addEventListener("pointerdown", (event) => {
+      event.preventDefault();
+      cat.dragging = true;
+      cat.button.setPointerCapture(event.pointerId);
+      const rect = stage.getBoundingClientRect();
+      cat.grabX = event.clientX - rect.left - cat.x;
+      cat.grabY = event.clientY - rect.top - cat.y;
+      cat.vx = 0; cat.vy = 0;
+      pet(cat);
     });
-    button.addEventListener("pointerup", () => { pointerDown = false; });
-    button.addEventListener("pointercancel", () => { pointerDown = false; });
-    button.addEventListener("pointerleave", () => { pointerDown = false; });
-    button.addEventListener("click", pet);
+    button.addEventListener("pointermove", (event) => {
+      if (!cat.dragging) return;
+      const rect = stage.getBoundingClientRect();
+      cat.x = event.clientX - rect.left - cat.grabX;
+      cat.y = event.clientY - rect.top - cat.grabY;
+      clamp(cat);
+      place(cat);
+    });
+    const release = () => { if (!cat.dragging) return; cat.dragging = false; cat.vx = (Math.random() > .5 ? 1 : -1) * 30; cat.vy = (Math.random() > .5 ? 1 : -1) * 18; };
+    button.addEventListener("pointerup", release);
+    button.addEventListener("pointercancel", release);
+    button.addEventListener("click", () => pet(cat));
+    return cat;
   });
+  function pet(cat) {
+    const now = Date.now();
+    if (now - cat.lastPet < 400) return;
+    cat.lastPet = now;
+    cat.card.classList.remove("is-petted");
+    void cat.card.offsetWidth;
+    cat.card.classList.add("is-petted");
+    status.textContent = cat.card.querySelector("h2").textContent + ": " + messages[Math.floor(Math.random() * messages.length)];
+    setTimeout(() => cat.card.classList.remove("is-petted"), 1000);
+  }
+  function clamp(cat) {
+    const maxX = Math.max(0, stage.clientWidth - cat.card.offsetWidth);
+    const maxY = Math.max(0, stage.clientHeight - cat.card.offsetHeight);
+    cat.x = Math.max(0, Math.min(maxX, cat.x));
+    cat.y = Math.max(0, Math.min(maxY, cat.y));
+  }
+  function place(cat) { cat.card.style.left = cat.x + "px"; cat.card.style.top = cat.y + "px"; }
+  let previous = 0;
+  function walk(time) {
+    const dt = Math.min((time - (previous || time)) / 1000, .04);
+    previous = time;
+    cats.forEach(cat => {
+      if (!cat.dragging) {
+        cat.x += cat.vx * dt; cat.y += cat.vy * dt;
+        const maxX = Math.max(0, stage.clientWidth - cat.card.offsetWidth);
+        const maxY = Math.max(0, stage.clientHeight - cat.card.offsetHeight);
+        if (cat.x < 0 || cat.x > maxX) cat.vx *= -1;
+        if (cat.y < 0 || cat.y > maxY) cat.vy *= -1;
+        clamp(cat);
+        if (Math.random() < .008) { cat.vx = (Math.random() > .5 ? 1 : -1) * (18 + Math.random() * 25); cat.vy = (Math.random() > .5 ? 1 : -1) * (8 + Math.random() * 18); }
+        place(cat);
+      }
+    });
+    requestAnimationFrame(walk);
+  }
+  cats.forEach(cat => { clamp(cat); place(cat); });
+  window.addEventListener("resize", () => cats.forEach(cat => { clamp(cat); place(cat); }));
+  requestAnimationFrame(walk);
 })();
 </script>
 {% endblock %}
