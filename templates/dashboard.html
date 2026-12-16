@@ -1,3 +1,113 @@
-{% extends "base.html" %}{% block content %}<div class="pagehead"><div><span class="eyebrow">ЛИЧНЫЙ КАБИНЕТ</span><h1>Привет, {{ current_user.display_name or current_user.username }}!</h1><p>Продолжай двигаться к своей цели — шаг за шагом.</p></div><a class="btn" href="/tasks">К заданиям →</a></div><div class="grid3"><div class="metric"><small>Класс</small><b>{{ current_user.grade }}</b><span>подготовка</span></div><div class="metric"><small>Решено заданий</small><b>{{ total }}</b><span>{{ correct }} правильных ответов</span></div><div class="metric"><small>Время на сайте</small><b>{{ (current_user.total_seconds // 3600) }} ч {{ ((current_user.total_seconds % 3600) // 60) }} мин</b><span>суммарно в аккаунте</span></div></div><div class="card"><h2>Последние попытки</h2>{% if attempts %}<div class="attempts">{% for a in attempts %}<div class="attempt"><span>{{ a.created_at.strftime('%d.%m.%Y %H:%M') }}</span><b>Задание #{{ a.task_id }}</b><strong class="{{ 'good' if a.correct else 'bad' }}">{{ 'Верно' if a.correct else 'Нужно повторить' }}</strong></div>{% endfor %}</div>{% else %}<p class="muted">Пока нет попыток. Выбери задание и начни тренировку.</p>{% endif %}</div><div class="card tutor"><div><span class="eyebrow">ТВОЙ ПОМОЩНИК</span><h2>Спроси ИИ-репетитора</h2><p>Попроси объяснить тему, разобрать формулу или подсказать следующий шаг.</p></div><div class="chat"><div id="chatlog" class="chatlog">Привет! Напиши, что тебе непонятно — разберём вместе.</div><textarea id="question" placeholder="Например: объясни, как решать квадратные уравнения..."></textarea><label class="upload-label">📷 Прикрепить фото задания<input id="image" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label><button class="btn" onclick="askTutor()">Отправить</button></div></div>{% endblock %}{% block scripts %}<script>
-async function askTutor(){const q=document.getElementById('question'), file=document.getElementById('image'), log=document.getElementById('chatlog');if(!q.value.trim()&&!file.files.length)return;log.textContent='Разбираю вопрос…';const data=new FormData();data.append('question',q.value);if(file.files.length)data.append('image',file.files[0]);try{const r=await fetch('/api/tutor',{method:'POST',body:data});const d=await r.json();log.textContent=d.answer||d.error||'Ошибка';if(r.ok){q.value='';file.value='';}}catch(e){log.textContent='Не удалось отправить запрос. Проверьте соединение.';}}
-</script>{% endblock %}
+{% extends "base.html" %}
+{% block content %}
+<div class="pagehead">
+  <div>
+    <span class="eyebrow">ЛИЧНЫЙ КАБИНЕТ</span>
+    <h1>Привет, {{ current_user.display_name or current_user.username }}!</h1>
+    <p>Продолжай двигаться к своей цели — шаг за шагом.</p>
+  </div>
+  <a class="btn" href="/tasks">К заданиям →</a>
+</div>
+<div class="grid3">
+  <div class="metric"><small>Класс</small><b>{{ current_user.grade }}</b><span>подготовка</span></div>
+  <div class="metric"><small>Решено заданий</small><b>{{ total }}</b><span>{{ correct }} правильных ответов</span></div>
+  <div class="metric"><small>Время на сайте</small><b>{{ (current_user.total_seconds // 3600) }} ч {{ ((current_user.total_seconds % 3600) // 60) }} мин</b><span>суммарно в аккаунте</span></div>
+</div>
+<div class="card">
+  <h2>Последние попытки</h2>
+  {% if attempts %}
+  <div class="attempts">
+    {% for a in attempts %}
+    <div class="attempt"><span>{{ a.created_at.strftime('%d.%m.%Y %H:%M') }}</span><b>Задание #{{ a.task_id }}</b><strong class="{{ 'good' if a.correct else 'bad' }}">{{ 'Верно' if a.correct else 'Нужно повторить' }}</strong></div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="muted">Пока нет попыток. Выбери задание и начни тренировку.</p>
+  {% endif %}
+</div>
+<div class="card tutor">
+  <div>
+    <span class="eyebrow">ТВОЙ ПОМОЩНИК</span>
+    <h2>Спроси ИИ-репетитора</h2>
+    <p>Введи условие текстом — репетитор объяснит тему, разберёт формулу и поможет найти решение шаг за шагом.</p>
+    <p class="muted">Подсказка: укажи предмет и класс, а также напиши, что именно вызывает трудности.</p>
+  </div>
+  <div class="chat">
+    <div id="chatlog" class="chatlog" aria-live="polite">
+      <div class="chat-message assistant-message"><strong>Репетитор</strong><p>Привет! Напиши, что тебе непонятно — разберём вместе.</p></div>
+    </div>
+    <label class="question-label" for="question">Твоё задание или вопрос</label>
+    <textarea id="question" placeholder="Например: Реши уравнение 2x + 5 = 15 и объясни каждый шаг..." rows="4"></textarea>
+    <button id="ask-button" class="btn" type="button" onclick="askTutor()">Отправить вопрос</button>
+    <p class="chat-hint">Не отправляй личные данные. Проверяй решение и задавай уточняющие вопросы.</p>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\\\(', '\\\\)']], displayMath: [['$$', '$$'], ['\\\\[', '\\\\]']] },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script>
+async function askTutor() {
+  const question = document.getElementById('question');
+  const log = document.getElementById('chatlog');
+  const button = document.getElementById('ask-button');
+  const text = question.value.trim();
+  if (!text || button.disabled) return;
+
+  const userMessage = document.createElement('div');
+  userMessage.className = 'chat-message user-message';
+  const userTitle = document.createElement('strong');
+  userTitle.textContent = 'Ты';
+  const userText = document.createElement('p');
+  userText.textContent = text;
+  userMessage.append(userTitle, userText);
+  log.appendChild(userMessage);
+
+  const pending = document.createElement('div');
+  pending.className = 'chat-message assistant-message';
+  pending.textContent = 'Репетитор думает…';
+  log.appendChild(pending);
+  button.disabled = true;
+  button.textContent = 'Подождите…';
+  question.value = '';
+
+  try {
+    const data = new FormData();
+    data.append('question', text);
+    const response = await fetch('/api/tutor', { method: 'POST', body: data });
+    const result = await response.json();
+    pending.classList.remove('assistant-message');
+    pending.classList.add('assistant-message');
+    const heading = document.createElement('strong');
+    heading.textContent = 'Репетитор';
+    const answer = document.createElement('div');
+    answer.className = 'formatted-answer';
+    const rawAnswer = result.answer || result.error || 'Не удалось получить ответ.';
+    if (window.marked && window.DOMPurify) {
+      answer.innerHTML = DOMPurify.sanitize(marked.parse(rawAnswer));
+    } else {
+      answer.textContent = rawAnswer;
+    }
+    pending.replaceChildren(heading, answer);
+    if (window.MathJax && window.MathJax.typesetPromise) {
+      await MathJax.typesetPromise([answer]);
+    }
+  } catch (error) {
+    pending.textContent = 'Не удалось отправить запрос. Проверь соединение и попробуй ещё раз.';
+    question.value = text;
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Отправить вопрос';
+    question.focus();
+    log.scrollTop = log.scrollHeight;
+  }
+}
+</script>
+{% endblock %}
